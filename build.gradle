@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+    id 'eclipse'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.35'
+}
+
+version = '1.8.0-MC1.21.1'
+group = 'li.cil.oc'
+
+base {
+    archivesName = 'OpenComputers'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoforge {
+    version = '21.1.84'
+
+    parchment {
+        mappingsVersion = '2024.11.17'
+        minecraftVersion = '1.21.1'
+    }
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        opencomputers {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.luaj:luaj-jse:3.0.1'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

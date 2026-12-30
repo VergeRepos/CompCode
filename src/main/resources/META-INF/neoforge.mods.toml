@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "opencomputers"
+version = "1.8.0"
+displayName = "OpenComputers Reimagined"
+displayURL = "https://github.com/VergeRepos/CompCode"
+logoFile = "logo.png"
+authors = "Florian 'Sangar' Nuecke, Ported to NeoForge by Contributors"
+description = '''
+Modular computers and robots programmable in Lua for Minecraft 1.21.11, NeoForge, and Java 21.
+'''
+
+[[dependencies.opencomputers]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,\)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.opencomputers]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.11,)"
+ordering = "AFTER"
+side = "BOTH"
